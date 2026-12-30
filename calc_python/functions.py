@@ -1,4 +1,3 @@
-import time
 from pathlib import Path
 from collections import deque
 
@@ -19,23 +18,15 @@ from collections import deque
 FOLDER = Path(__file__).resolve().parent
 DIRECTORY = FOLDER / "history.txt"
 
-def calc():
-    def store(calc):
-        print(calc)
-
-        with open(DIRECTORY, "a", encoding="utf-8") as file:
-            file.write(f"{calc}\n")
-
+def display_calc():
     while True:
-        n1 = input("Digite o 1o Número: ")
+        n1 = input("Digite o 1o número: ")
 
         if n1.isdigit():
             n1 = float(n1)
             break
         else:
-            print("Digite um número.")
-            time.sleep(0.5)
-            print("\n")
+            print("Digite apenas números")
 
     while True:
         n2 = input("Digite o 2o Número: ")
@@ -44,78 +35,87 @@ def calc():
             n2 = float(n2)
             break
         else:
-            print("Digite um número")
-            time.sleep(0.8)
-            print("\n")
+            print("Digite apenas números")
 
     while True:
         op = input("Digite a operação: ")
 
-        if op == "+" or op == "-" or op == "*" or op == "/" or op == "**":
+        if op == "+" or op == "-" or op == "*" or op == "/" or op == "**" or op == "%":
             break
         else:
             print("Digite um operador válido")
-            time.sleep(0.8)
-            print("\n")
 
-    if n1 == 0 and n2 == 0 and op == "/":
-        print("ERRO: Operação inválida")
-        time.sleep(0.8)
-        print("\n")
+    resultado = calc(n1, n2, op)
+
+    if resultado == False:
+        print("Operação Inválida\n")
+
+        return False
     else:
-        match op:
-            case "+":
-                calc = f"{n1} + {n2} = {n1 + n2}"
-                store(calc)
-                time.sleep(0.9)
-                print("\n")
-            case "-":
-                calc = f"{n1} - {n2} = {n1 - n2}"
-                store(calc)
-                time.sleep(0.9)
-                print("\n")
-            case "*":
-                calc = f"{n1} * {n2} = {n1 * n2}"
-                store(calc)
-                time.sleep(0.9)
-                print("\n")
-            case "/":
-                calc = f"{n1} / {n2} = {n1 / n2:.2f}"
-                store(calc)
-                time.sleep(0.9)
-                print("\n")
-            case "**":
-                calc = f"{n1} ** {n2} = {n1 ** n2}"
-                store(calc)
-                time.sleep(0.9)
-                print("\n")
-            case _:
-                "Operação inválida"
+        resultado = (f"{n1} {op} {n2} = {resultado}")
+        print(resultado + "\n")
+        store(resultado)
+
+def calc(n1, n2, op):
+
+    match op:
+        case "+":
+            calc = n1 + n2
+        case "-":
+            calc = n1 - n2
+        case "*":
+            calc = n1 * n2
+        case "/":
+            try:
+                calc = n1 / n2
+            except ZeroDivisionError:
+                calc = False
+        case "**":
+            calc = n1 ** n2
+        case "%":
+            calc = n1 % n2
+    
+    return calc
+
+def store(calc):
+    if calc == False:
+        return
+    else:
+        with open(DIRECTORY, "a", encoding="utf-8") as file:
+            file.write(f"{calc}\n")
+
+        return
+
+def display_history():
+    lines = history()
+
+    if lines == False:
+        print("Não há histórico disponível.")
+    else:
+        for line in lines:
+            print(line.strip())
 
 def history():
+    with open(DIRECTORY, "r", encoding="utf-8") as file:
+        if DIRECTORY.stat().st_size == 0:
+            return False
+        else:
+            lines = deque(file, maxlen=10)
+            return lines
 
-    with open(DIRECTORY, "a", encoding="utf-8") as file:
-        with open(DIRECTORY, "r", encoding="utf-8") as file:
-            if DIRECTORY.stat().st_size == 0:
-                print("Não há histórico disponível.")
-            else:
-                lines = deque(file, maxlen=10)
+def display_clean():
+    limpar = clean()
 
-                for line in lines:
-                    print(line.strip())
-
-    time.sleep(0.9)
-    print("\n")
+    if limpar == False:
+        print("Não existe histórico para deletar\n")
+    else:
+        print("Histórico limpo!")
 
 def clean():
     with open(DIRECTORY, "a", encoding="utf-8") as file:
 
         if DIRECTORY.stat().st_size == 0:
-            print("Não existe histórico pra deletar.")
-            time.sleep(0.9)
-            print("\n")
+            return False
         else:
             with open(DIRECTORY, "w", encoding="utf-8") as file:
-                pass
-            print("Histórico Limpo!")
-            time.sleep(0.9)
+                return True 

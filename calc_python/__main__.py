@@ -19,35 +19,16 @@ def main():
 
         match answer:
             case 1:
-                calc()
+                display_calc()
             case 2:
-                history()
+                display_history()
             case 3:
-                clean()
+                display_clean()
             case 4:
                 print("Saindo...")
                 sys.exit()
             case _:
                 print("Digite uma opção válida.")
-
-    while True: 
-        n1 = int(input("Digite o 1o Número: "))
-        n2 = int(input("Digite o 2o Número: "))
-        op = input("Insira a operação: ")
-
-        match op:
-            case "+":
-                print(f"Resultado: {n1 + n2}")
-            case "-":
-                print(f"Resultado: {n1 - n2}")
-            case "*":
-                print(f"Resultado: {n1 * n2}")
-            case "/":
-                print(f"Resultado: {n1 / n2}")
-            case "**":
-                print(f"Resultado: {n1 ** n2}")
-            case _:
-                "Operação inválida"
 
         if input("Continuar? s/n ") == "n":
             break
